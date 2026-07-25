@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "products": {
+      "title": "Products",
+      "description": "Catalog of boutique clothing products",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "brand": { "type": "string" },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "collection": { "type": "string" },
+        "description": { "type": "string" },
+        "fabric": { "type": "string" },
+        "washCare": { "type": "string" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "sizes": { "type": "array", "items": { "type": "string" } },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "isNew": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isHide": { "type": "boolean" },
+        "soldOut": { "type": "boolean" },
+        "rating": { "type": "number" }
+      },
+      "required": ["id", "name", "price", "collection", "stock"]
+    },
+    "orders": {
+      "title": "Orders",
+      "description": "Customer purchase orders",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string" },
+        "estimatedDelivery": { "type": "string" },
+        "trackingAWB": { "type": "string" },
+        "trackingCourier": { "type": "string" }
+      },
+      "required": ["orderId", "status", "date"]
+    },
+    "coupons": {
+      "title": "Coupons",
+      "description": "Promotional discount codes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "discountType": { "type": "string" },
+        "discountValue": { "type": "number" },
+        "minOrderValue": { "type": "number" },
+        "expiryDate": { "type": "string" },
+        "usageLimit": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "code", "discountType", "discountValue"]
+    },
+    "banners": {
+      "title": "Banners",
+      "description": "Homepage slider banners",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "image": { "type": "string" },
+        "ctaText": { "type": "string" },
+        "ctaView": { "type": "string" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "title", "image", "isActive"]
+    },
+    "categories": {
+      "title": "Categories",
+      "description": "Product collections & categories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "image": { "type": "string" },
+        "description": { "type": "string" },
+        "slug": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "settings": {
+      "title": "Store Settings",
+      "description": "Store configuration and policies",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "contactEmail": { "type": "string" }
+      }
+    },
+    "admin_settings": {
+      "title": "Admin Settings",
+      "description": "Admin configuration and initial setup records",
+      "type": "object",
+      "properties": {
+        "isSetup": { "type": "boolean" },
+        "adminEmail": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "adminName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    }
+  }
+}
